@@ -1,0 +1,191 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import FaqList from '../components/FaqList.astro';
+import Icon from '../components/Icon.astro';
+import Gallery from '../components/Gallery.astro';
+import { Image } from 'astro:assets';
+import { fotoPrincipal } from '../data/fotos';
+import { site } from '../data/site';
+import { servicos } from '../data/servicos';
+import { cidadesPorEstado, cidadePath } from '../data/cidades';
+import { faqSchema } from '../data/schema';
+
+const faq = [
+  {
+    q: 'O guincho atende 24 horas mesmo?',
+    a: 'Sim. Atendemos 24 horas por dia, 7 dias por semana, inclusive de madrugada, fins de semana e feriados.',
+  },
+  {
+    q: 'Quais cidades vocês atendem?',
+    a: 'Estância, Umbaúba, Cristinápolis, Itabaianinha, Tomar do Geru, Indiaroba, Santa Luzia do Itanhy, Tobias Barreto, Arauá e Pedrinhas, em Sergipe, e Rio Real e Jandaíra, na Bahia, incluindo rodovias e povoados.',
+  },
+  {
+    q: 'Como faço para chamar o guincho?',
+    a: 'Chame no WhatsApp ou ligue. Mande a sua localização, o modelo do veículo e para onde ele precisa ir. Combinamos tudo por lá e o guincho sai para o atendimento.',
+  },
+  {
+    q: 'Vocês levam carro e moto?',
+    a: 'Sim. Rebocamos carros, motos, caminhonetes, SUVs e utilitários leves.',
+  },
+  {
+    q: 'Atendem na estrada?',
+    a: 'Sim. Atendemos nas rodovias da região, como a BR-101, e nas estradas que ligam as cidades e povoados.',
+  },
+];
+
+const fotoTopo = fotoPrincipal();
+---
+
+<Base
+  title="Guincho 24 Horas no Sul de Sergipe e Norte da Bahia | A2 Serviços"
+  description={site.description}
+  schema={[faqSchema(faq)]}
+>
+  <section class="hero hero-home">
+    {
+      fotoTopo && (
+        <Image
+          class="hero-bg"
+          src={fotoTopo.src}
+          alt=""
+          widths={[480, 800, 1200, 1600]}
+          sizes="100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      )
+    }
+    <div class="container hero-center">
+      <span class="eyebrow">Sul de Sergipe e Norte da Bahia · Plantão 24h</span>
+      <h1>Guincho 24 horas: <em>carro parado? A gente busca.</em></h1>
+      <p class="hero-lead">Reboque de carros, motos e utilitários na estrada ou na cidade, a qualquer hora do dia ou da noite.</p>
+      <CtaButtons />
+      <ul class="hero-badges">
+        <li><Icon name="clock" size={22} /> <span>Atendimento 24h</span></li>
+        <li><Icon name="tow" size={22} /> <span>Carro, moto e utilitário</span></li>
+        <li><Icon name="pin" size={22} /> <span>12 cidades em SE e BA</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="Diferenciais">
+    <div class="container trust-grid">
+      <div class="trust-item"><Icon name="clock" size={34} /><div><strong>24 horas</strong><span>Todos os dias, inclusive feriados</span></div></div>
+      <div class="trust-item"><Icon name="route" size={34} /><div><strong>Estrada e cidade</strong><span>BR-101, rodovias e povoados</span></div></div>
+      <div class="trust-item"><Icon name="tow" size={34} /><div><strong>Todo tipo</strong><span>Carros, motos e utilitários</span></div></div>
+      <div class="trust-item"><Icon name="pin" size={34} /><div><strong>SE e BA</strong><span>Sul de Sergipe e Norte da Bahia</span></div></div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="servicos">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Nossos serviços</span>
+        <h2>Guincho e socorro para o seu veículo</h2>
+        <p>Do reboque na estrada à carga de bateria na porta de casa: chame a A2 Serviços.</p>
+      </div>
+      <div class="services-grid">
+        {servicos.map((s) => <ServiceCard servico={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Como funciona</span>
+        <h2>Do chamado ao carro entregue</h2>
+        <p>Sem complicação: você chama, a gente vai até você.</p>
+      </div>
+      <div class="steps">
+        <div class="step-card">
+          <h3>Chame no WhatsApp ou ligue</h3>
+          <p>Mande a sua localização, o modelo do veículo e para onde ele precisa ir.</p>
+        </div>
+        <div class="step-card">
+          <h3>O guincho sai até você</h3>
+          <p>Confirmamos o atendimento e o guincho segue para onde o seu veículo está.</p>
+        </div>
+        <div class="step-card">
+          <h3>Entregamos no destino</h3>
+          <p>Levamos o veículo até a oficina, concessionária, posto ou a sua casa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Por que a A2 Serviços</span>
+        <h2>Socorro de confiança, a qualquer hora</h2>
+        <p>Atendemos motoristas da região e quem está de passagem pelo Sul de Sergipe e pelo Norte da Bahia.</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <Icon name="clock" size={30} />
+          <div><h3>Plantão 24 horas</h3><p>Carro não quebra em horário comercial. Atendemos de madrugada, fins de semana e feriados.</p></div>
+        </div>
+        <div class="feature">
+          <Icon name="route" size={30} />
+          <div><h3>Na estrada e na cidade</h3><p>Atendemos na BR-101, nas rodovias estaduais, nas estradas vicinais e dentro das cidades.</p></div>
+        </div>
+        <div class="feature">
+          <Icon name="shield" size={30} />
+          <div><h3>Transporte com cuidado</h3><p>Seu veículo vai bem preso durante todo o trajeto, até o destino que você escolher.</p></div>
+        </div>
+        <div class="feature">
+          <Icon name="whatsapp" size={30} />
+          <div><h3>Fácil de chamar</h3><p>É só mandar a localização no WhatsApp. Respondemos e combinamos tudo por lá.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+
+  <Gallery limit={8} />
+
+  <section class="section section-soft" id="areas">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Cidades atendidas</span>
+        <h2>Guincho perto de você</h2>
+        <p>Atendemos 12 cidades no Sul de Sergipe e no Norte da Bahia, incluindo rodovias e povoados.</p>
+      </div>
+      <div class="zones">
+        {
+          cidadesPorEstado().map((g) => (
+            <div class="zone">
+              <h3>{g.estado}</h3>
+              <ul>
+                {g.cidades.map((c) => (
+                  <li>
+                    <a href={cidadePath(c)}>
+                      <Icon name="pin" size={16} /> Guincho em {c.nome}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width: 860px">
+      <div class="section-head">
+        <span class="eyebrow">Dúvidas frequentes</span>
+        <h2>Perguntas frequentes</h2>
+      </div>
+      <FaqList items={faq} />
+    </div>
+  </section>
+
+  <CtaBand title="Veículo parado agora?" />
+</Base>

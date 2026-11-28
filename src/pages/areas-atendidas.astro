@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { cidadesPorEstado, cidadePath } from '../data/cidades';
+import { breadcrumbSchema } from '../data/schema';
+
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Cidades atendidas', path: '/areas-atendidas/' },
+];
+---
+
+<Base
+  title="Cidades Atendidas: Guincho 24h em Sergipe e Bahia | A2 Serviços"
+  description="Guincho 24 horas em Estância, Umbaúba, Cristinápolis, Itabaianinha, Tomar do Geru, Indiaroba, Santa Luzia do Itanhy, Tobias Barreto, Arauá, Pedrinhas, Rio Real e Jandaíra."
+  schema={[breadcrumbSchema(crumbs)]}
+>
+  <section class="hero page-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow">Cidades atendidas</span>
+      <h1>Guincho no Sul de Sergipe e Norte da Bahia</h1>
+      <p class="hero-lead">Atendemos 24 horas na cidade, nos povoados e nas rodovias. Encontre a sua cidade.</p>
+      <CtaButtons />
+    </div>
+  </section>
+  <section class="section section-soft">
+    <div class="container zones">
+      {
+        cidadesPorEstado().map((g) => (
+          <div class="zone">
+            <h2 style="font-size:1.6rem">{g.estado}</h2>
+            <ul>
+              {g.cidades.map((c) => (
+                <li>
+                  <a href={cidadePath(c)}>
+                    <Icon name="pin" size={16} /> Guincho em {c.nome}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+  <CtaBand />
+</Base>

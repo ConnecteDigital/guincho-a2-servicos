@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FaqList from '../components/FaqList.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import { servicos } from '../data/servicos';
+import { cidades, cidadePath, type Cidade } from '../data/cidades';
+import { breadcrumbSchema, faqSchema } from '../data/schema';
+
+export function getStaticPaths() {
+  return cidades.map((cidade) => ({ params: { slug: cidade.slug }, props: { cidade } }));
+}
+
+interface Props {
+  cidade: Cidade;
+}
+
+const { cidade } = Astro.props;
+const path = cidadePath(cidade);
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Cidades atendidas', path: '/areas-atendidas/' },
+  { name: `Guincho em ${cidade.nome}`, path },
+];
+const faq = [
+  {
+    q: `Vocês atendem em ${cidade.nome} 24 horas?`,
+    a: `Sim. Atendemos ${cidade.nome} 24 horas por dia, inclusive de madrugada, fins de semana e feriados.`,
+  },
+  {
+    q: `Atendem também nos povoados e na zona rural de ${cidade.nome}?`,
+    a: `Sim. Atendemos na sede, nos povoados, na zona rural e nas estradas de ${cidade.nome}. Mande a localização pelo WhatsApp.`,
+  },
+  {
+    q: `Atendem as cidades perto de ${cidade.nome}?`,
+    a: `Sim. Além de ${cidade.nome}, atendemos ${cidade.vizinhas.join(', ')} e as outras cidades do Sul de Sergipe e do Norte da Bahia.`,
+  },
+];
+const outras = cidades.filter((c) => c.slug !== cidade.slug);
+const msg = `Olá! Vim pelo site da A2 Serviços e preciso de um guincho em ${cidade.nome}.`;
+---
+
+<Base
+  title={`Guincho em ${cidade.nome} - ${cidade.uf} 24 Horas | A2 Serviços`}
+  description={`Guincho 24 horas em ${cidade.nome} - ${cidade.uf}. Reboque de carros, motos e utilitários na cidade, nos povoados e na estrada. Chame a A2 Serviços no WhatsApp.`}
+  schema={[faqSchema(faq), breadcrumbSchema(crumbs)]}
+>
+  <section class="hero page-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow">{cidade.nome} · {cidade.estado}</span>
+      <h1>Guincho em {cidade.nome} 24 horas</h1>
+      <p class="hero-lead">
+        Carro, moto ou caminhonete parado em {cidade.nome}? A A2 Serviços atende 24 horas, na cidade, nos povoados e na estrada.
+      </p>
+      <CtaButtons message={msg} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container content-grid">
+      <article class="prose">
+        <h2>Guincho 24h em {cidade.nome}</h2>
+        <p>{cidade.sobre}</p>
+        <p>
+          Também atendemos as cidades vizinhas, como {cidade.vizinhas.join(', ')}. É só mandar a localização pelo WhatsApp
+          que o guincho sai até você.
+        </p>
+
+        <h2>O que fazemos em {cidade.nome}</h2>
+        <ul>
+          {servicos.map((s) => <li><a href={`/servicos/${s.slug}/`}>{s.nome}</a></li>)}
+        </ul>
+
+        <h2>Perguntas frequentes</h2>
+        <FaqList items={faq} />
+      </article>
+
+      <aside class="sidebar">
+        <div class="side-card">
+          <h2>Guincho em {cidade.nome} agora</h2>
+          <p>Mande sua localização no WhatsApp ou ligue. Atendemos 24 horas.</p>
+          <CtaButtons message={msg} size="md" />
+        </div>
+        <div class="side-list">
+          <h2>Outras cidades</h2>
+          <ul>
+            {outras.map((c) => <li><a href={cidadePath(c)}>Guincho em {c.nome} - {c.uf}</a></li>)}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Serviços em {cidade.nome}</span>
+        <h2>Guincho e socorro em {cidade.nome}</h2>
+      </div>
+      <div class="services-grid">
+        {servicos.map((s) => <ServiceCard servico={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title={`Guincho em ${cidade.nome} agora`} message={msg} />
+</Base>

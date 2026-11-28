@@ -1,0 +1,41 @@
+---
+// Galeria de fotos reais. Só aparece quando há fotos em fotos/<slug>/.
+import { Image } from 'astro:assets';
+import { servicos } from '../data/servicos';
+import { fotoDoServico } from '../data/fotos';
+
+interface Props {
+  limit?: number;
+  exclude?: string;
+  titulo?: boolean;
+}
+
+const { limit, exclude } = Astro.props;
+const itens = servicos
+  .filter((s) => s.slug !== exclude)
+  .map((s) => ({ servico: s, foto: fotoDoServico(s.slug) }))
+  .filter((i) => i.foto)
+  .slice(0, limit);
+---
+
+{
+  itens.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Atendimentos realizados</span>
+          <h2>Nosso trabalho</h2>
+          <p>Fotos reais de atendimentos da A2 Serviços.</p>
+        </div>
+        <div class="gallery">
+          {itens.map(({ servico, foto }) => (
+            <a class="gallery-item" href={`/servicos/${servico.slug}/`}>
+              <Image src={foto!.src} alt={foto!.alt} widths={[300, 450, 600]} sizes="(max-width: 700px) 50vw, 280px" />
+              <span>{servico.nome}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
