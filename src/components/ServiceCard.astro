@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import type { Servico } from '../data/servicos';
 import { fotoDoServico } from '../data/fotos';
+import { whatsappUrl } from '../data/site';
 
 interface Props {
   servico: Servico;
@@ -10,22 +11,27 @@ interface Props {
 
 const { servico } = Astro.props;
 const foto = fotoDoServico(servico.slug);
+const detalhes = `/servicos/#${servico.slug}`;
+const msg = `Olá! Vim pelo site da A2 Serviços e preciso de ${servico.nome.toLowerCase()}.`;
 ---
 
-<a class="service-card has-photo" href={`/servicos/#${servico.slug}`}>
-  {
-    foto ? (
-      <span class="service-photo">
-        <Image src={foto.src} alt={foto.alt} widths={[320, 480, 640]} sizes="(max-width: 600px) 100vw, 300px" />
-      </span>
-    ) : (
-      <span class="service-photo service-photo-empty">
-        <Icon name={servico.icon} size={72} />
-      </span>
-    )
-  }
+<div class="service-card has-photo">
+  <a class="service-photo" href={detalhes} tabindex="-1" aria-hidden="true">
+    {
+      foto ? (
+        <Image src={foto.src} alt="" widths={[320, 480, 640]} sizes="(max-width: 600px) 100vw, 300px" />
+      ) : (
+        <span class="service-photo-empty"><Icon name={servico.icon} size={72} /></span>
+      )
+    }
+  </a>
   <span class="service-icon"><Icon name={servico.icon} size={28} /></span>
-  <h3>{servico.nome}</h3>
+  <h3><a href={detalhes}>{servico.nome}</a></h3>
   <p>{servico.resumo}</p>
-  <span class="service-more">Ver detalhes <Icon name="arrow" size={16} /></span>
-</a>
+  <div class="service-actions">
+    <a class="btn btn-wa btn-md" href={whatsappUrl(msg)} target="_blank" rel="noopener">
+      <Icon name="whatsapp" size={20} /> Chamar no WhatsApp
+    </a>
+    <a class="service-more" href={detalhes}>Ver detalhes <Icon name="arrow" size={16} /></a>
+  </div>
+</div>
