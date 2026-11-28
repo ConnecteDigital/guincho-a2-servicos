@@ -25,4 +25,4 @@ export function whatsappUrl(message: string = DEFAULT_WHATSAPP_MESSAGE) {
 }
 
 // Contêiner do Google Tag Manager. Deixe vazio até o cliente mandar o ID (ex.: 'GTM-XXXXXXX').
-export const gtmId = '';
+export const gtmId = 'GTM-MSJMMXN8';
