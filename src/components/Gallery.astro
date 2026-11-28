@@ -2,7 +2,7 @@
 // Galeria de fotos reais. Só aparece quando há fotos em fotos/<slug>/.
 import { Image } from 'astro:assets';
 import { servicos } from '../data/servicos';
-import { fotoDoServico } from '../data/fotos';
+import { fotosDoServico } from '../data/fotos';
 
 interface Props {
   limit?: number;
@@ -13,8 +13,7 @@ interface Props {
 const { limit, exclude } = Astro.props;
 const itens = servicos
   .filter((s) => s.slug !== exclude)
-  .map((s) => ({ servico: s, foto: fotoDoServico(s.slug) }))
-  .filter((i) => i.foto)
+  .flatMap((s) => fotosDoServico(s.slug).map((foto) => ({ servico: s, foto })))
   .slice(0, limit);
 ---
 

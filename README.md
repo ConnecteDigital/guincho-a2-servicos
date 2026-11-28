@@ -23,7 +23,7 @@ O site tem só 4 páginas: Início (`/`), Serviços (`/servicos/`, todos os serv
 
 ## Fotos
 
-Coloque as fotos reais em `fotos/<serviço>/` (ex.: `fotos/guincho-para-carros/foto1.jpg`). A primeira foto de cada pasta é otimizada no build. `fotos/geral/` vira o fundo do topo da home. Enquanto não houver foto, o site mostra o ícone do serviço.
+Coloque as fotos reais em `fotos/<serviço>/` (ex.: `fotos/guincho-para-carros/01.jpg`). Todas as fotos da pasta são otimizadas no build; a primeira (em ordem alfabética) é a foto principal do serviço e as outras aparecem na galeria da home. `fotos/geral/` vira o fundo do topo da home. Enquanto não houver foto, o site mostra o ícone do serviço.
 
 ## Conversões
 

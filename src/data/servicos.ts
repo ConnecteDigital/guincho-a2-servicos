@@ -166,6 +166,7 @@ export const servicos: Servico[] = [
       'Carro que precisa ir para oficina ou concessionária longe',
       'Mudança de cidade',
       'Veículo sem documentação para rodar',
+      'Trator ou máquina agrícola que precisa ser levada',
     ],
     comoFazemos: [
       'Você informa origem, destino e o veículo',
