@@ -1,3 +1,3 @@
 export type IconName =
-  | 'tow' | 'car' | 'moto' | 'truck' | 'crash' | 'route' | 'battery' | 'tire' | 'fuel'
+  | 'tow' | 'car' | 'truck' | 'crash' | 'route'
   | 'shield' | 'clock' | 'bolt' | 'check' | 'whatsapp' | 'phone' | 'pin' | 'arrow';

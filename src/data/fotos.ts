@@ -7,14 +7,10 @@ const arquivos = import.meta.glob<{ default: ImageMetadata }>('../assets/fotos/*
 
 const alts: Record<string, string> = {
   'guincho-para-carros': 'Caminhonete batida sobre a plataforma do guincho amarelo da A2 Serviços',
-  'guincho-para-motos': 'Moto presa no guincho da A2 Serviços',
   'guincho-para-utilitarios': 'Van transportada à noite na plataforma do guincho da A2 Serviços em Estância',
   'guincho-para-utilitarios-2': 'Caminhão baú leve carregado na plataforma do guincho da A2 Serviços',
   'remocao-apos-acidente': 'Caminhonete acidentada removida à noite pelo guincho da A2 Serviços',
   'transporte-de-veiculos': 'Trator transportado na plataforma do guincho da A2 Serviços em estrada de terra',
-  'carga-de-bateria': 'Carga de bateria em carro parado',
-  'troca-de-pneu': 'Troca de pneu feita pela A2 Serviços',
-  'pane-seca': 'Atendimento de pane seca pela A2 Serviços',
   geral: 'Guincho da A2 Serviços removendo caminhonete acidentada à noite',
 };
 
