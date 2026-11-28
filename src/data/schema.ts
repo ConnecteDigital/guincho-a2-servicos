@@ -1,6 +1,6 @@
 import { site } from './site';
 import { cidades } from './cidades';
-import type { Faq, Servico } from './servicos';
+import type { Faq } from './servicos';
 
 const businessId = `${site.url}/#empresa`;
 
@@ -47,17 +47,5 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
       name: it.name,
       item: new URL(it.path, site.url).href,
     })),
-  };
-}
-
-export function serviceSchema(s: Servico) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: s.nome,
-    serviceType: s.keyword,
-    description: s.metaDescription,
-    provider: { '@id': businessId },
-    areaServed: { '@type': 'Place', name: site.region },
   };
 }

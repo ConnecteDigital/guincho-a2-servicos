@@ -10,7 +10,7 @@ import { Image } from 'astro:assets';
 import { fotoPrincipal } from '../data/fotos';
 import { site } from '../data/site';
 import { servicos } from '../data/servicos';
-import { cidadesPorEstado, cidadePath } from '../data/cidades';
+import { cidadesPorEstado } from '../data/cidades';
 import { faqSchema } from '../data/schema';
 
 const faq = [
@@ -90,6 +90,7 @@ const fotoTopo = fotoPrincipal();
       <div class="services-grid">
         {servicos.map((s) => <ServiceCard servico={s} />)}
       </div>
+      <p style="margin-top:24px"><a class="link-forte" href="/servicos/">Ver todos os serviços <Icon name="arrow" size={16} /></a></p>
     </div>
   </section>
 
@@ -163,17 +164,14 @@ const fotoTopo = fotoPrincipal();
               <h3>{g.estado}</h3>
               <ul>
                 {g.cidades.map((c) => (
-                  <li>
-                    <a href={cidadePath(c)}>
-                      <Icon name="pin" size={16} /> Guincho em {c.nome}
-                    </a>
-                  </li>
+                  <li><span><Icon name="pin" size={16} /> {c.nome}</span></li>
                 ))}
               </ul>
             </div>
           ))
         }
       </div>
+      <p style="margin-top:24px"><a class="link-forte" href="/areas-atendidas/">Ver toda a área de atendimento <Icon name="arrow" size={16} /></a></p>
     </div>
   </section>
 

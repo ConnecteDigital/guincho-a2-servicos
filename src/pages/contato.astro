@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { servicos } from '../data/servicos';
+import { cidades } from '../data/cidades';
+---
+
+<Base
+  title="Contato: Guincho 24h | A2 Serviços (79) 99689-7502"
+  description={`Fale com a A2 Serviços pelo WhatsApp ou ligue ${site.phoneDisplay}. Guincho 24 horas no Sul de Sergipe e no Norte da Bahia.`}
+>
+  <section class="hero page-hero">
+    <div class="container">
+      <span class="eyebrow">Contato</span>
+      <h1>Fale com a A2 Serviços</h1>
+      <p class="hero-lead">Atendemos 24 horas. Chame no WhatsApp ou ligue e mande a sua localização.</p>
+      <CtaButtons />
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container contato-grid">
+      <div class="contato-cards">
+        <a class="contato-card" href={site.tel}>
+          <Icon name="phone" size={30} />
+          <div><strong>Telefone</strong><span>{site.phoneDisplay}</span></div>
+        </a>
+        <div class="contato-card">
+          <Icon name="whatsapp" size={30} />
+          <div><strong>WhatsApp</strong><span>{site.phoneDisplay}</span></div>
+        </div>
+        <div class="contato-card">
+          <Icon name="clock" size={30} />
+          <div><strong>Horário</strong><span>24 horas, todos os dias, inclusive feriados</span></div>
+        </div>
+        <div class="contato-card">
+          <Icon name="pin" size={30} />
+          <div><strong>Região</strong><span>Sul de Sergipe e Norte da Bahia</span></div>
+        </div>
+      </div>
+
+      <form class="contato-form" id="form-whatsapp" data-phone={site.phoneDigits}>
+        <h2>Pedir guincho pelo WhatsApp</h2>
+        <p>Preencha e a mensagem abre pronta no seu WhatsApp.</p>
+        <label>Seu nome<input name="nome" autocomplete="name" required /></label>
+        <label>Serviço
+          <select name="servico">
+            {servicos.map((s) => <option>{s.nome}</option>)}
+          </select>
+        </label>
+        <label>Cidade
+          <select name="cidade">
+            {cidades.map((c) => <option>{c.nome} - {c.uf}</option>)}
+            <option>Outra cidade</option>
+          </select>
+        </label>
+        <label>Onde o veículo está e qual o modelo<textarea name="detalhes" rows="3" placeholder="Ex.: BR-101, perto do posto X. Gol prata."></textarea></label>
+        <button class="btn btn-wa btn-lg" type="submit"><Icon name="whatsapp" size={22} /> Enviar no WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#form-whatsapp');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const texto = [
+      'Olá! Vim pelo site da A2 Serviços e preciso de um guincho.',
+      `Nome: ${d.get('nome')}`,
+      `Serviço: ${d.get('servico')}`,
+      `Cidade: ${d.get('cidade')}`,
+      d.get('detalhes') ? `Detalhes: ${d.get('detalhes')}` : '',
+    ].filter(Boolean).join('\n');
+    // Mesmo formato dos outros botões (api.whatsapp.com), para a conversão contar igual no GTM
+    const url = `https://api.whatsapp.com/send?phone=${form.dataset.phone}&text=${encodeURIComponent(texto)}`;
+    // Evento para marcar conversão no Google Tag Manager
+    (window as any).dataLayer?.push({ event: 'whatsapp_formulario' });
+    window.open(url, '_blank', 'noopener');
+  });
+</script>

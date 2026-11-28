@@ -3,10 +3,9 @@ import { Image } from 'astro:assets';
 import logo from '../assets/logo-branco.png';
 import Icon from './Icon.astro';
 import { site, whatsappUrl } from '../data/site';
-import { servicos } from '../data/servicos';
-import { cidadesPorEstado, cidadePath } from '../data/cidades';
+import { menu } from '../data/menu';
 
-const estados = cidadesPorEstado();
+const atual = Astro.url.pathname;
 ---
 
 <header class="site-header">
@@ -22,37 +21,9 @@ const estados = cidadesPorEstado();
     </a>
 
     <nav class="nav-desktop" aria-label="Principal">
-      <div class="nav-item has-sub">
-        <a href="/servicos/" aria-haspopup="true">Serviços <span class="caret" aria-hidden="true"></span></a>
-        <div class="submenu submenu-servicos">
-          <ul>
-            {servicos.map((s) => (
-              <li>
-                <a href={`/servicos/${s.slug}/`}><Icon name={s.icon} size={18} /> {s.nome}</a>
-              </li>
-            ))}
-          </ul>
-          <a class="submenu-all" href="/servicos/">Ver todos os serviços <Icon name="arrow" size={16} /></a>
-        </div>
-      </div>
-      <div class="nav-item has-sub">
-        <a href="/areas-atendidas/" aria-haspopup="true">Cidades atendidas <span class="caret" aria-hidden="true"></span></a>
-        <div class="submenu submenu-areas">
-          <div class="submenu-zonas">
-            {estados.map((g) => (
-              <div>
-                <p class="submenu-zona">{g.estado}</p>
-                <ul>
-                  {g.cidades.map((c) => (
-                    <li><a href={cidadePath(c)}>Guincho em {c.nome}</a></li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <a class="submenu-all" href="/areas-atendidas/">Ver todas as cidades <Icon name="arrow" size={16} /></a>
-        </div>
-      </div>
+      {menu.map((m) => (
+        <div class="nav-item"><a href={m.href} aria-current={atual === m.href ? 'page' : undefined}>{m.label}</a></div>
+      ))}
     </nav>
 
     <div class="header-cta">
@@ -62,27 +33,7 @@ const estados = cidadesPorEstado();
       <details class="nav-mobile">
         <summary aria-label="Abrir menu"><span></span><span></span><span></span></summary>
         <nav aria-label="Menu">
-          <details class="mobile-sub">
-            <summary>Serviços</summary>
-            <ul>
-              {servicos.map((s) => (
-                <li><a href={`/servicos/${s.slug}/`}><Icon name={s.icon} size={18} /> {s.nome}</a></li>
-              ))}
-            </ul>
-          </details>
-          <details class="mobile-sub">
-            <summary>Cidades atendidas</summary>
-            <ul>
-              {estados.map((g) => (
-                <>
-                  <li class="mobile-zona">{g.estado}</li>
-                  {g.cidades.map((c) => (
-                    <li><a href={cidadePath(c)}><Icon name="pin" size={16} /> Guincho em {c.nome}</a></li>
-                  ))}
-                </>
-              ))}
-            </ul>
-          </details>
+          {menu.map((m) => <a href={m.href}>{m.label}</a>)}
           <a href={site.tel}><Icon name="phone" size={18} /> Ligar: {site.phoneDisplay}</a>
         </nav>
       </details>

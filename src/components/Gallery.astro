@@ -29,7 +29,7 @@ const itens = servicos
         </div>
         <div class="gallery">
           {itens.map(({ servico, foto }) => (
-            <a class="gallery-item" href={`/servicos/${servico.slug}/`}>
+            <a class="gallery-item" href={`/servicos/#${servico.slug}`}>
               <Image src={foto!.src} alt={foto!.alt} widths={[300, 450, 600]} sizes="(max-width: 700px) 50vw, 280px" />
               <span>{servico.nome}</span>
             </a>

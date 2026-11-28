@@ -120,10 +120,6 @@ export const cidades: Cidade[] = [
   },
 ];
 
-export function cidadePath(c: Cidade) {
-  return `/guincho-em-${c.slug}/`;
-}
-
 export function cidadesPorEstado() {
   return ordemEstados
     .map((estado) => ({ estado, cidades: cidades.filter((c) => c.estado === estado) }))

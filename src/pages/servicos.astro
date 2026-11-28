@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FaqList from '../components/FaqList.astro';
+import Icon from '../components/Icon.astro';
+import { Image } from 'astro:assets';
+import { servicos } from '../data/servicos';
+import { fotoDoServico } from '../data/fotos';
+import { faqSchema } from '../data/schema';
+
+const todasFaq = servicos.flatMap((s) => s.faq);
+---
+
+<Base
+  title="Serviços de Guincho 24h em Sergipe e Bahia | A2 Serviços"
+  description="Guincho para carros, motos e utilitários, remoção de acidentados, transporte de veículos, carga de bateria, troca de pneu e pane seca. A2 Serviços, 24 horas."
+  schema={[faqSchema(todasFaq)]}
+>
+  <section class="hero page-hero">
+    <div class="container">
+      <span class="eyebrow">Serviços</span>
+      <h1>Serviços de guincho e socorro 24h</h1>
+      <p class="hero-lead">Reboque e socorro para o seu veículo no Sul de Sergipe e no Norte da Bahia, a qualquer hora.</p>
+      <CtaButtons />
+    </div>
+  </section>
+
+  <nav class="servicos-atalhos" aria-label="Serviços">
+    <div class="container">
+      {servicos.map((s) => <a href={`#${s.slug}`}><Icon name={s.icon} size={18} /> {s.nome}</a>)}
+    </div>
+  </nav>
+
+  {
+    servicos.map((s, i) => {
+      const foto = fotoDoServico(s.slug);
+      const msg = `Olá! Vim pelo site da A2 Serviços e preciso de ${s.nome.toLowerCase()}.`;
+      return (
+        <section id={s.slug} class:list={['section servico-bloco', { 'section-soft': i % 2 === 1 }]}>
+          <div class="container servico-grid">
+            <div class="servico-midia">
+              {foto ? (
+                <Image src={foto.src} alt={foto.alt} widths={[400, 640, 900]} sizes="(max-width: 900px) 100vw, 480px" />
+              ) : (
+                <span class="servico-midia-vazia"><Icon name={s.icon} size={96} /></span>
+              )}
+            </div>
+            <div class="prose">
+              <span class="eyebrow">Serviço 24 horas</span>
+              <h2>{s.nome}</h2>
+              {s.intro.map((p) => <p>{p}</p>)}
+              <div class="servico-listas">
+                <div>
+                  <h3>Quando chamar</h3>
+                  <ul>{s.sinais.map((x) => <li>{x}</li>)}</ul>
+                </div>
+                <div>
+                  <h3>Como funciona</h3>
+                  <ol>{s.comoFazemos.map((x) => <li>{x}</li>)}</ol>
+                </div>
+              </div>
+              <FaqList items={s.faq} />
+              <div class="servico-cta"><CtaButtons message={msg} size="md" /></div>
+            </div>
+          </div>
+        </section>
+      );
+    })
+  }
+
+  <CtaBand />
+</Base>

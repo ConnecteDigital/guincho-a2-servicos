@@ -3,8 +3,8 @@ import { Image } from 'astro:assets';
 import logo from '../assets/logo-branco.png';
 import Icon from './Icon.astro';
 import { site, whatsappUrl } from '../data/site';
-import { servicos } from '../data/servicos';
-import { cidades, cidadePath } from '../data/cidades';
+import { menu } from '../data/menu';
+import { cidades } from '../data/cidades';
 
 const year = new Date().getFullYear();
 ---
@@ -21,16 +21,14 @@ const year = new Date().getFullYear();
       </ul>
     </div>
     <div>
-      <h2 class="footer-title">Serviços</h2>
+      <h2 class="footer-title">Páginas</h2>
       <ul class="footer-links">
-        {servicos.map((s) => <li><a href={`/servicos/${s.slug}/`}>{s.nome}</a></li>)}
+        {menu.map((m) => <li><a href={m.href}>{m.label}</a></li>)}
       </ul>
     </div>
     <div>
       <h2 class="footer-title">Cidades atendidas</h2>
-      <ul class="footer-links">
-        {cidades.map((c) => <li><a href={cidadePath(c)}>Guincho em {c.nome} - {c.uf}</a></li>)}
-      </ul>
+      <p class="footer-cidades">{cidades.map((c) => `${c.nome} - ${c.uf}`).join(' · ')}</p>
     </div>
   </div>
   <div class="container footer-bottom">

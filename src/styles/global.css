@@ -415,3 +415,51 @@ body:has(.nav-mobile[open]) .float-cta { display: none; }
 .brand img { width: 110px; }
 @media (max-width: 480px) { .brand img { width: 84px; } }
 .hero-home:not(:has(.hero-bg))::before { display: none; }
+
+/* página única de serviços */
+.servicos-atalhos { background: #fff; border-bottom: 1px solid var(--line); }
+.servicos-atalhos .container { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0; scrollbar-width: none; }
+.servicos-atalhos a { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; font-size: .92rem; }
+.servicos-atalhos a svg { color: var(--blue-500); }
+.servicos-atalhos a:hover { border-color: var(--blue-400); }
+.servico-bloco { scroll-margin-top: 140px; }
+.servico-grid { display: grid; grid-template-columns: 420px 1fr; gap: 48px; align-items: start; }
+.servico-midia img, .servico-midia-vazia { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.servico-midia-vazia { display: grid; place-items: center; color: rgba(143, 189, 62, .6); background: radial-gradient(80% 90% at 50% 30%, #0a3f7a, var(--navy-900)); }
+.servico-listas { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 8px 0 20px; }
+.servico-listas h3 { font-size: 1.3rem; }
+.servico-cta { margin-top: 20px; }
+.servico-cta .btn-call { border-color: var(--navy-900); }
+@media (max-width: 900px) {
+  .servico-grid { grid-template-columns: 1fr; gap: 24px; }
+  .servico-midia { max-width: 520px; }
+  .servico-listas { grid-template-columns: 1fr; }
+}
+
+/* área de atendimento */
+.cidades-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.cidade-card { padding: 22px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
+.cidade-card h3 { display: flex; align-items: center; gap: 8px; font-size: 1.4rem; }
+.cidade-card h3 svg { color: var(--blue-500); flex: none; }
+.cidade-card p { margin: 0; color: var(--ink-soft); font-size: .98rem; }
+.zone li span { display: flex; gap: 6px; align-items: center; padding: 6px 0; font-weight: 500; }
+.zone li span svg { color: var(--blue-500); }
+.link-forte { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--blue-600); }
+.footer-cidades { line-height: 1.9; }
+
+/* contato */
+.contato-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: start; }
+.contato-cards { display: grid; gap: 14px; }
+.contato-card { display: flex; gap: 16px; align-items: center; padding: 20px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.contato-card svg { color: var(--blue-500); flex: none; }
+.contato-card strong { display: block; font: 800 1.3rem/1.1 var(--font-display); text-transform: uppercase; }
+.contato-card span { color: var(--ink-soft); }
+.contato-form { padding: 28px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); display: grid; gap: 14px; }
+.contato-form h2 { font-size: 1.8rem; margin: 0; }
+.contato-form p { margin: 0; color: var(--ink-soft); }
+.contato-form label { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
+.contato-form input, .contato-form select, .contato-form textarea { font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); width: 100%; }
+.contato-form input:focus, .contato-form select:focus, .contato-form textarea:focus { outline: 2px solid var(--blue-400); border-color: transparent; }
+@media (max-width: 900px) { .contato-grid { grid-template-columns: 1fr; } }
+.nav-desktop a[aria-current='page'] { color: var(--cyan-300); }
+.servico-bloco .prose h2 { margin-top: 0; }
